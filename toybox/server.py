@@ -1225,6 +1225,7 @@ def build_generate(cfg, final_text, chosen, task, req, size, src_job=None):
         wf["mc"] = {"class_type": "MiniMaxH3MotionContext", "inputs": {
             "conditioning": [N_BRIDGE, 0], "vae": [N_VAE, 0], "latent": [N_COND, 1],
             "context_length": str(ext["context_length"]), "audio_context_length": int(ext["audio_context_length"]),
+            "hold": "pinned", "geiru_drop": False, "sound_release": 12,
             "context_frames": ["ec", 0], "audio_vae": [N_AVAE, 0], "context_audio": ["ec", 1]}}
         wf[N_SAMPLER]["inputs"]["positive"] = ["mc", 0]
         wf["mt"] = {"class_type": "MiniMaxH3MotionContextTrim", "inputs": {
